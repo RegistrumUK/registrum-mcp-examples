@@ -125,6 +125,8 @@ Free, Web and Accounts keys get a 403 on `depth: 2` -- `depth: 1` (direct connec
 
 For `image_pdf`, call it again with `scanned: true` and your own key: the figures are read from the scan with AI and labelled `scanned_pdf_ai`. Trial, Accounts, Pro and Enterprise keys can do this.
 
+For a list, use `start_accounts_list` with up to 1,000 company numbers, then collect the figures with `get_accounts_list`. Scans are included. Same keys, and MCP server 2.3.0 or later.
+
 ### 5. Financial fields are `{ current, prior }` pairs, not bare numbers
 
 `profit_and_loss.turnover` (and every other P&L / balance sheet field) is `{ current, prior }` -- the two most recently filed years -- or `null` if that line wasn't present in the filing. `field.toLocaleString()` will throw; `field.current.toLocaleString()` is what you want. See `fmt()` in [`financial-screening.mjs`](examples/financial-screening.mjs).
