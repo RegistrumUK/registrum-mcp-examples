@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Example scripts and agent cookbook for the Registrum MCP server (UK Companies House data for Claude, Cursor, and other MCP clients)",
   "scripts": {
+    "test": "node --test test/*.test.mjs",
     "list-tools": "node examples/list-tools.mjs",
     "ownership-check": "node examples/beneficial-ownership-check.mjs",
     "network-map": "node examples/director-network-map.mjs",

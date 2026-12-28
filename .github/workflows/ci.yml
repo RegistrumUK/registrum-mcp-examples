@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: for f in examples/*.mjs; do node --check "$f" || exit 1; done
+      - run: npm test
+      # The real endpoint: proves this client version still talks to it.
+      # Listing tools needs no key.
+      - run: npm run list-tools
