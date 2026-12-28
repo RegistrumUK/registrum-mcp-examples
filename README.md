@@ -72,7 +72,7 @@ Real prompts, and which tools the agent calls to answer them.
 → `search_company`, then `get_financials`. If accounts are PDF-only, `data_quality.source` will say `pdf` instead of `ixbrl`, and some fields may be null -- ask the agent to check `data_quality.missing_fields` before drawing conclusions.
 
 **"Map the corporate group around Barratt Developments two levels deep."**
-→ `get_network` with `depth: 2` (requires a Pro/Enterprise key -- Free/Web get a 403 with an upgrade link).
+→ `get_network` with `depth: 2` (requires a Pro/Enterprise key -- other plans get a 403 with an upgrade link).
 
 **"Tell me everything about company 09876543."**
 → `get_bundle`, which returns the profile, ECCTA compliance, financials, PSCs and directors in one call for one credit, instead of four separate ones. Pass `include` for a subset. Sections that are unavailable come back `null` rather than failing the call, so ask the agent to report a null section as "not available" rather than as an absence of the fact.
@@ -117,11 +117,13 @@ Corporate PSCs get resolved recursively, so the response is a nested tree (`pscs
 
 ### 3. `depth: 2` on `get_network` needs a Pro/Enterprise key
 
-Free and Web-tier keys get a 403 on `depth: 2` -- `depth: 1` (direct connections only) works on every plan. Cold-cache depth-2 traversal is also intentionally capped at 30 connected companies (`truncated: true` in the response).
+Free, Web and Accounts keys get a 403 on `depth: 2` -- `depth: 1` (direct connections only) works on every plan. Cold-cache depth-2 traversal is also intentionally capped at 30 connected companies (`truncated: true` in the response).
 
 ### 4. Not every company has structured financials
 
 `get_financials` returns `available: false` with an `unavailable_reason` (`no_ixbrl_filings`, `image_pdf`, etc.) for a meaningful share of UK companies -- micro-entities and dormant companies especially. Check `available` before reading `profit_and_loss`.
+
+For `image_pdf`, call it again with `scanned: true` and your own key: the figures are read from the scan with AI and labelled `scanned_pdf_ai`. Trial, Accounts, Pro and Enterprise keys can do this.
 
 ### 5. Financial fields are `{ current, prior }` pairs, not bare numbers
 
