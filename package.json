@@ -11,7 +11,7 @@
     "financial-screening": "node examples/financial-screening.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/client": "^2.5.0"
+    "@modelcontextprotocol/client": "^2.6.0"
   },
   "engines": {
     "node": ">=20"
